@@ -1,7 +1,26 @@
 # RakuYomi Bridge
 
+**RakuYomi Bridge** is the Android companion app for the [rakuyomi](https://github.com/Silvia-Ty/rakuyomi) KOReader plugin.
+
 > [!WARNING]
-> **This is a personal, unofficial fork** of [yuuki-kagura/rakuyomi_bridge](https://github.com/yuuki-kagura/rakuyomi_bridge), maintained by [@Silvia-Ty](https://github.com/Silvia-Ty). It is **not** the official version. It builds the backend from the [Silvia-Ty/rakuyomi](https://github.com/Silvia-Ty/rakuyomi) fork and is meant to be used together with that fork of the plugin. For the official version, use the [upstream project](https://github.com/yuuki-kagura/rakuyomi_bridge).
+> **This is a personal, unofficial fork** of [yuuki-kagura/rakuyomi_bridge](https://github.com/yuuki-kagura/rakuyomi_bridge), maintained by [@Silvia-Ty](https://github.com/Silvia-Ty). It is **not** the official version. For the official version, use the [upstream project](https://github.com/yuuki-kagura/rakuyomi_bridge).
+
+## About this fork
+
+Fork of [yuuki-kagura/rakuyomi_bridge](https://github.com/yuuki-kagura/rakuyomi_bridge). It is meant to be used together with the matching [rakuyomi fork](https://github.com/Silvia-Ty/rakuyomi).
+
+Changes:
+- Builds the backend from the [Silvia-Ty/rakuyomi](https://github.com/Silvia-Ty/rakuyomi) fork
+- Update check uses the releases of this fork
+- APKs are on the [Releases](https://github.com/Silvia-Ty/rakuyomi_bridge/releases) page of this fork
+
+Licensed under the [AGPL-3.0](LICENSE), like upstream.
+
+---
+
+# Upstream README
+
+*Everything below is the README of [yuuki-kagura/rakuyomi_bridge](https://github.com/yuuki-kagura/rakuyomi_bridge), unchanged.*
 
 Android companion app + Kotlin Multiplatform modules for the [RakuYomi](https://github.com/tachibana-shin/rakuyomi) manga reader KOReader plugin.
 
