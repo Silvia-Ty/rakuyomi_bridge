@@ -14,6 +14,21 @@ Changes:
 - Update check uses the releases of this fork
 - APKs are on the [Releases](https://github.com/Silvia-Ty/rakuyomi_bridge/releases) page of this fork
 
+## Building
+
+Linux, needs Rust (stable), Android SDK with NDK 23.1.7779620, `cargo-ndk`, JDK 21 and `clang`.
+
+```sh
+git clone https://github.com/Silvia-Ty/rakuyomi_bridge
+cd rakuyomi_bridge
+git clone https://github.com/Silvia-Ty/rakuyomi
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+bash rakuyomi/scripts/build-rust-android.sh
+./gradlew :androidApp:assembleDebug
+```
+
+The APK ends up in `androidApp/build/outputs/apk/debug/`.
+
 Licensed under the [AGPL-3.0](LICENSE), like upstream.
 
 ---
