@@ -1,5 +1,8 @@
 # RakuYomi Bridge
 
+> [!WARNING]
+> **This is a personal, unofficial fork** of [yuuki-kagura/rakuyomi_bridge](https://github.com/yuuki-kagura/rakuyomi_bridge), maintained by [@Silvia-Ty](https://github.com/Silvia-Ty). It is **not** the official version. It builds the backend from the [Silvia-Ty/rakuyomi](https://github.com/Silvia-Ty/rakuyomi) fork and is meant to be used together with that fork of the plugin. For the official version, use the [upstream project](https://github.com/yuuki-kagura/rakuyomi_bridge).
+
 Android companion app + Kotlin Multiplatform modules for the [RakuYomi](https://github.com/tachibana-shin/rakuyomi) manga reader KOReader plugin.
 
 Loads `librakuyomi_server.so` (Rust HTTP server from the rakuyomi monorepo) via JNI and runs it as an Android foreground service, exposing the server at `http://127.0.0.1:8787`. This enables the KOReader Lua plugin to communicate with the Rust backend (SQLite + WASM sources) on Android devices.
