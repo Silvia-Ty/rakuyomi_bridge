@@ -38,7 +38,7 @@ jobs:
         # which intermittently left rakuyomi/backend without its files on
         # the runner. Verify the crate manifest actually exists afterwards.
         run: |
-          git clone --depth 1 --branch main https://github.com/yuuki-kagura/rakuyomi rakuyomi
+          git clone --depth 1 --branch main https://github.com/Silvia-Ty/rakuyomi rakuyomi
           test -f rakuyomi/backend/Cargo.toml
 
       - name: Install Rust
