@@ -1,3 +1,9 @@
+## [3.0.2](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.1...v3.0.2) (2026-12-04)
+
+### Bug Fixes
+
+* **update:** check for updates in the Silvia-Ty fork and allow starting releases manually ([992bf37](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/992bf374888e94d353dd00ac44cc83cb819f74e7))
+
 ## [3.0.1](https://github.com/yuuki-kagura/rakuyomi_bridge/compare/v3.0.0...v3.0.1) (2026-11-15)
 
 
