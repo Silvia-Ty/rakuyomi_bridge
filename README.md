@@ -13,6 +13,11 @@ Changes:
 - Builds the backend from the [Silvia-Ty/rakuyomi](https://github.com/Silvia-Ty/rakuyomi) fork
 - Update check uses the releases of this fork
 - APKs are on the [Releases](https://github.com/Silvia-Ty/rakuyomi_bridge/releases) page of this fork
+- Writes its version for the plugin, so rakuyomi can tell when the Bridge is outdated
+
+## Installation
+
+See the [installation steps](https://github.com/Silvia-Ty/rakuyomi#installation-android) in the rakuyomi fork. The plugin and this Bridge are installed together.
 
 ## Building
 
