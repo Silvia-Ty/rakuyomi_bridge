@@ -1,3 +1,9 @@
+## [3.0.3](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.2...v3.0.3) (2026-12-05)
+
+### Bug Fixes
+
+* update the server from the rakuyomi fork ([c1795b6](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/c1795b62088ba26abe96adcad0668f8dec7d96ad))
+
 ## [3.0.2](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.1...v3.0.2) (2026-12-04)
 
 ### Bug Fixes
