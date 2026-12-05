@@ -93,6 +93,7 @@ abstract class BaseServerService : Service() {
     scope.launch {
       try {
         val homePath = getHomePath()
+        writeBridgeVersion(homePath)
         networkBridgeWorker.start()
         server.start(homePath)
         val runningText = getStringResource("notification_text_running", DEFAULT_SERVER_PORT)
@@ -101,6 +102,21 @@ abstract class BaseServerService : Service() {
         e.printStackTrace()
         stopSelf()
       }
+    }
+  }
+
+  /**
+   * Writes the app version to `bridge_version` in the server home folder, so
+   * the plugin can tell when a newer Bridge release is out.
+   */
+  private fun writeBridgeVersion(homePath: String) {
+    try {
+      val versionName = packageManager.getPackageInfo(packageName, 0).versionName ?: return
+      val folder = java.io.File(homePath)
+      folder.mkdirs()
+      java.io.File(folder, "bridge_version").writeText(versionName)
+    } catch (e: Exception) {
+      e.printStackTrace()
     }
   }
 
