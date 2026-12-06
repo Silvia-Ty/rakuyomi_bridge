@@ -31,6 +31,7 @@ abstract class BaseServerService : Service() {
   protected abstract suspend fun getHomePath(): String
 
   protected val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+  private val challengeSolver by lazy { ChallengeSolver(this, notificationIconRes) }
   private var wakeLock: PowerManager.WakeLock? = null
 
   companion object {
@@ -95,6 +96,7 @@ abstract class BaseServerService : Service() {
         val homePath = getHomePath()
         writeBridgeVersion(homePath)
         networkBridgeWorker.start()
+        challengeSolver.start()
         server.start(homePath)
         val runningText = getStringResource("notification_text_running", DEFAULT_SERVER_PORT)
         updateNotification(runningText)
@@ -123,6 +125,7 @@ abstract class BaseServerService : Service() {
   private fun stopServer() {
     if (!server.isRunning) return
     networkBridgeWorker.stop()
+    challengeSolver.stop()
     scope.launch {
       runCatching { server.stop() }
       withContext(Dispatchers.Main) {

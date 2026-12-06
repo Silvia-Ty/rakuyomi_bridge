@@ -14,6 +14,8 @@ Changes:
 - Update check uses the releases of this fork
 - APKs are on the [Releases](https://github.com/Silvia-Ty/rakuyomi_bridge/releases) page of this fork
 - Writes its version for the plugin, so rakuyomi can tell when the Bridge is outdated
+- Passes Cloudflare checks for rakuyomi in a browser window shown over KOReader (needs "Display over other apps"; the app asks for it on start). The window closes by itself once the check is passed, and when rakuyomi no longer waits for it
+- Sources on plain `http://` work; POST requests without a body are sent; network errors name their real cause
 
 ## Installation
 

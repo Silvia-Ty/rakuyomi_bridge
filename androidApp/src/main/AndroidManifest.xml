@@ -10,6 +10,9 @@
 
     <!-- Network -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Window over other apps for passing Cloudflare checks -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Install downloaded APKs (OTA updates) -->

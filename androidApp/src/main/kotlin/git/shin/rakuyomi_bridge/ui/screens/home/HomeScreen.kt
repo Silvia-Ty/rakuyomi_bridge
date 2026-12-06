@@ -85,6 +85,10 @@ fun HomeScreen(
 
   var showStorageDialog by remember { mutableStateOf(false) }
   var showNotificationDialog by remember { mutableStateOf(false) }
+  var showOverlayDialog by remember { mutableStateOf(false) }
+  // Asked once per visit of this screen, so returning from the settings
+  // page without granting does not open the dialog again at once.
+  var overlayAsked by remember { mutableStateOf(false) }
 
   // -- Permission launchers --
 
@@ -110,11 +114,25 @@ fun HomeScreen(
     contract = ActivityResultContracts.StartActivityForResult()
   ) { /* result checked in onResume */ }
 
+  val overlayLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.StartActivityForResult()
+  ) { /* checked by the Cloudflare check window when it is needed */ }
+
   // -- Permission logic --
+
+  // The server runs without this permission; it is only needed to show the
+  // Cloudflare check window over KOReader, so asking never blocks the start.
+  fun askForOverlayPermission() {
+    if (!overlayAsked && !hasOverlayPermission(context)) {
+      overlayAsked = true
+      showOverlayDialog = true
+    }
+  }
 
   fun onPermissionsChecked() {
     if (hasNotificationPermission(context) && hasStoragePermission()) {
       viewModel.startServer(context)
+      askForOverlayPermission()
     }
   }
 
@@ -217,6 +235,7 @@ fun HomeScreen(
             showStorageDialog = true
           } else {
             viewModel.startServer(context)
+            askForOverlayPermission()
           }
         }
       },
@@ -323,6 +342,38 @@ fun HomeScreen(
       }
     )
   }
+
+  if (showOverlayDialog) {
+    AlertDialog(
+      onDismissRequest = { showOverlayDialog = false },
+      title = { Text(context.getString(R.string.overlay_title)) },
+      text = { Text(context.getString(R.string.overlay_message)) },
+      confirmButton = {
+        TextButton(onClick = {
+          showOverlayDialog = false
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            overlayLauncher.launch(
+              Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
+                data = "package:${context.packageName}".toUri()
+              }
+            )
+          }
+        }) {
+          Text(context.getString(R.string.storage_go_to_settings))
+        }
+      },
+      dismissButton = {
+        TextButton(onClick = { showOverlayDialog = false }) {
+          Text(context.getString(R.string.cancel))
+        }
+      }
+    )
+  }
+}
+
+private fun hasOverlayPermission(context: Context): Boolean {
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+  return Settings.canDrawOverlays(context)
 }
 
 private fun hasNotificationPermission(context: Context): Boolean {

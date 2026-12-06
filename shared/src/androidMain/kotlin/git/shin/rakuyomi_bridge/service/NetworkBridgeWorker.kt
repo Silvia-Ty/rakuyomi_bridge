@@ -17,6 +17,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.Response
+import okhttp3.internal.http.HttpMethod
 import java.io.IOException
 
 class NetworkBridgeWorker(private val client: OkHttpClient) {
@@ -27,13 +28,19 @@ class NetworkBridgeWorker(private val client: OkHttpClient) {
     RakuyomiServer.setNetworkHandler { id, rawJson ->
       Log.d(TAG, "Received network request $id")
       scope.launch {
+        val bridgeRequest = try {
+          json.decodeFromString<BridgeRequest>(rawJson)
+        } catch (e: Exception) {
+          Log.e(TAG, "Error parsing request $id", e)
+          RakuyomiServer.nativeSendNetworkError(id, "Parse error: ${e.message}")
+          return@launch
+        }
         try {
-          val bridgeRequest = json.decodeFromString<BridgeRequest>(rawJson)
           Log.d(TAG, "Executing request $id: ${bridgeRequest.method} ${bridgeRequest.url}")
           executeRequest(bridgeRequest)
         } catch (e: Exception) {
-          Log.e(TAG, "Error processing request $id", e)
-          RakuyomiServer.nativeSendNetworkError(id, "Parse error: ${e.message}")
+          Log.e(TAG, "Error building request $id", e)
+          RakuyomiServer.nativeSendNetworkError(id, "Invalid request: ${e.message}")
         }
       }
     }
@@ -44,8 +51,12 @@ class NetworkBridgeWorker(private val client: OkHttpClient) {
   }
 
   private fun executeRequest(bridgeReq: BridgeRequest) {
-    val body: RequestBody? = bridgeReq.body?.let { bytes ->
-      RequestBody.create(MediaType.parse("application/octet-stream"), bytes)
+    // OkHttp refuses methods like POST without a body, while sources may
+    // send them empty; give those an empty body.
+    val bytes = bridgeReq.body
+      ?: if (HttpMethod.requiresRequestBody(bridgeReq.method)) ByteArray(0) else null
+    val body: RequestBody? = bytes?.let {
+      RequestBody.create(MediaType.parse("application/octet-stream"), it)
     }
 
     val requestBuilder = Request.Builder()

@@ -75,6 +75,20 @@ public object RakuyomiServer {
      */
     external fun nativeSendNetworkError(requestId: Long, error: String)
 
+    /**
+     * Report the result of a Cloudflare check window back to Rust.
+     * @param requestId The ID of the check.
+     * @param cookies Cookie header value of the checked URL once passed.
+     * @param userAgent User-Agent of the browser that passed it.
+     * @param error Why it was not passed, or null when it was.
+     */
+    external fun nativeSendChallengeResult(
+        requestId: Long,
+        cookies: String?,
+        userAgent: String?,
+        error: String?,
+    )
+
     // --- Callbacks from Rust ---
 
     private var networkHandler: ((Long, String) -> Unit)? = null
@@ -86,5 +100,34 @@ public object RakuyomiServer {
     @JvmStatic
     fun onNetworkRequest(id: Long, json: String) {
         networkHandler?.invoke(id, json)
+    }
+
+    /** Opens and closes the browser windows of Cloudflare checks. */
+    interface ChallengeHandler {
+        fun open(id: Long, url: String)
+        fun close(id: Long)
+    }
+
+    private var challengeHandler: ChallengeHandler? = null
+
+    fun setChallengeHandler(handler: ChallengeHandler?) {
+        challengeHandler = handler
+    }
+
+    /** Rust asks for a Cloudflare check of [url] to be passed in a browser. */
+    @JvmStatic
+    fun onSolveChallenge(id: Long, url: String) {
+        val handler = challengeHandler
+        if (handler == null) {
+            nativeSendChallengeResult(id, null, null, "the Bridge cannot open a browser window right now")
+        } else {
+            handler.open(id, url)
+        }
+    }
+
+    /** Rust no longer waits for the check [id]: its window closes without an answer. */
+    @JvmStatic
+    fun onCloseChallenge(id: Long) {
+        challengeHandler?.close(id)
     }
 }

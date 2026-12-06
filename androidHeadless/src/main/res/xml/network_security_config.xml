@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Allow cleartext (HTTP) traffic to localhost only.
-         The rakuyomi server only listens on 127.0.0.1. -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">127.0.0.1</domain>
-        <domain includeSubdomains="false">localhost</domain>
-    </domain-config>
+    <!-- Allow cleartext (HTTP) traffic everywhere: the rakuyomi server
+         listens on 127.0.0.1, and sources may serve their pages over
+         plain http. -->
+    <base-config cleartextTrafficPermitted="true" />
 </network-security-config>

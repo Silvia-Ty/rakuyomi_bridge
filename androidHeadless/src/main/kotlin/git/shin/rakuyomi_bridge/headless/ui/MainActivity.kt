@@ -55,6 +55,7 @@ class MainActivity : Activity() {
   private lateinit var startStopButton: Button
   private lateinit var storageButton: Button
   private lateinit var notificationButton: Button
+  private lateinit var overlayButton: Button
   private lateinit var homePathText: TextView
 
   private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
@@ -146,6 +147,13 @@ class MainActivity : Activity() {
       setOnClickListener { requestNotificationPermission() }
     }
     root.addView(notificationButton)
+    root.addView(spacer(gap))
+
+    overlayButton = Button(this).apply {
+      text = getString(R.string.grant_overlay)
+      setOnClickListener { openOverlaySettings() }
+    }
+    root.addView(overlayButton)
     root.addView(spacer(gap * 2))
 
     // Data Directory
@@ -271,6 +279,7 @@ class MainActivity : Activity() {
 
     storageButton.visibility = if (needsStoragePermission()) View.VISIBLE else View.GONE
     notificationButton.visibility = if (needsNotificationPermission()) View.VISIBLE else View.GONE
+    overlayButton.visibility = if (needsOverlayPermission()) View.VISIBLE else View.GONE
   }
 
   private fun onStartStopClicked() {
@@ -359,6 +368,21 @@ class MainActivity : Activity() {
         ).show()
       }
     }
+  }
+
+  /** Needed to show the Cloudflare check window over KOReader. */
+  private fun openOverlaySettings() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+    startActivity(
+      Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
+        data = "package:$packageName".toUri()
+      }
+    )
+  }
+
+  private fun needsOverlayPermission(): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+    return !Settings.canDrawOverlays(this)
   }
 
   private fun requestNotificationPermission() {

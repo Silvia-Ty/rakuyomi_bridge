@@ -15,6 +15,7 @@
     <!-- Permission buttons (shown only on Android 30+/33+) -->
     <string name="grant_storage">Grant All Files Access</string>
     <string name="grant_notification">Grant Notification Permission</string>
+    <string name="grant_overlay">Allow Display Over Other Apps (Cloudflare checks)</string>
     <string name="storage_settings_unavailable">Cannot open storage settings on this device.</string>
     <string name="notification_denied">Notification permission denied.</string>
 
@@ -59,4 +60,10 @@
     <string name="update_check_failed">Failed to check for updates: %1$s</string>
     <string name="update_downloading_title">Downloading Rakuyomi Bridge update</string>
     <string name="update_downloading_description">New version is being downloaded…</string>
+
+    <!-- Cloudflare check window -->
+    <string name="challenge_window_text">Cloudflare check for %1$s. If it asks for a click, click it; this window closes by itself.</string>
+    <string name="challenge_window_cancel">Cancel</string>
+    <string name="challenge_permission_title">Cloudflare check needs a window</string>
+    <string name="challenge_permission_text">Tap to allow \"Display over other apps\" for the Bridge.</string>
 </resources>
