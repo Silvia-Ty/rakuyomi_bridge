@@ -1,3 +1,9 @@
+# [3.1.0](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.3...v3.1.0) (2026-12-06)
+
+### Features
+
+* write the app version for the plugin update check ([a4b24b6](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/a4b24b6eb367edb65382c54b311cd5c2b5d19d62))
+
 ## [3.0.3](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.2...v3.0.3) (2026-12-05)
 
 ### Bug Fixes
