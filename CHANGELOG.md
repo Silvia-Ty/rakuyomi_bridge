@@ -1,3 +1,13 @@
+# [3.2.0](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.1.0...v3.2.0) (2026-12-06)
+
+### Bug Fixes
+
+* **i18n:** translate the Cloudflare check window for ja, vi and zh ([8333d9b](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/8333d9ba3dca53f584087e82f37f7cd536dab03a))
+
+### Features
+
+* pass Cloudflare checks in a window over other apps ([b105555](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/b1055553dec59d7a7cd7d0c943def1b55475e14c))
+
 # [3.1.0](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.0.3...v3.1.0) (2026-12-06)
 
 ### Features
