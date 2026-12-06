@@ -54,4 +54,10 @@
     <string name="update_check_failed">アップデートの確認に失敗しました: %1$s</string>
     <string name="update_downloading_title">Rakuyomi Bridgeのアップデートをダウンロード中</string>
     <string name="update_downloading_description">新しいバージョンをダウンロードしています…</string>
+    <!-- Cloudflare check window -->
+    <string name="grant_overlay">他のアプリの上に重ねて表示を許可 (Cloudflare チェック)</string>
+    <string name="challenge_window_text">%1$s の Cloudflare チェックです。クリックを求められたらクリックしてください。このウィンドウは自動で閉じます。</string>
+    <string name="challenge_window_cancel">キャンセル</string>
+    <string name="challenge_permission_title">Cloudflare チェックにはウィンドウが必要です</string>
+    <string name="challenge_permission_text">タップして Bridge の「他のアプリの上に重ねて表示」を許可してください。</string>
 </resources>

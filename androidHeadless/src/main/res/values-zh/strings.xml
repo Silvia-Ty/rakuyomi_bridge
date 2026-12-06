@@ -54,4 +54,10 @@
     <string name="update_check_failed">检查更新失败: %1$s</string>
     <string name="update_downloading_title">正在下载 Rakuyomi Bridge 更新</string>
     <string name="update_downloading_description">正在下载新版本…</string>
+    <!-- Cloudflare check window -->
+    <string name="grant_overlay">允许显示在其他应用的上层（Cloudflare 检查）</string>
+    <string name="challenge_window_text">%1$s 的 Cloudflare 检查。如果要求点击，请点击；此窗口会自动关闭。</string>
+    <string name="challenge_window_cancel">取消</string>
+    <string name="challenge_permission_title">Cloudflare 检查需要一个窗口</string>
+    <string name="challenge_permission_text">点按以允许 Bridge“显示在其他应用的上层”。</string>
 </resources>

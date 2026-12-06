@@ -106,4 +106,11 @@
     <string name="update_check_failed">Không thể kiểm tra cập nhật: %1$s</string>
     <string name="update_downloading_title">Đang tải xuống bản cập nhật Rakuyomi Bridge</string>
     <string name="update_downloading_description">Phiên bản mới đang được tải xuống…</string>
+    <!-- Cloudflare check window -->
+    <string name="challenge_window_text">Kiểm tra Cloudflare cho %1$s. Nếu được yêu cầu nhấp, hãy nhấp; cửa sổ này sẽ tự đóng.</string>
+    <string name="challenge_window_cancel">Hủy</string>
+    <string name="challenge_permission_title">Kiểm tra Cloudflare cần một cửa sổ</string>
+    <string name="challenge_permission_text">Nhấn để cho phép \"Hiển thị trên các ứng dụng khác\" cho Bridge.</string>
+    <string name="overlay_title">Hiển thị trên các ứng dụng khác</string>
+    <string name="overlay_message">Một số nguồn được bảo vệ bằng kiểm tra trình duyệt Cloudflare. Rakuyomi Bridge vượt qua nó trong một cửa sổ hiển thị trên KOReader, nên cần quyền \"Hiển thị trên các ứng dụng khác\".\n\nBạn sẽ được chuyển đến Cài đặt. Bật công tắc cho Rakuyomi Bridge, rồi nhấn Quay lại.</string>
 </resources>
