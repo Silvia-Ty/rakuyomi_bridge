@@ -1,3 +1,9 @@
+# [3.3.0](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.2.1...v3.3.0) (2026-12-07)
+
+### Features
+
+* show how reliably each source works ([acd8ee1](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/acd8ee13662df4425f31b1533bf5e905592e820a))
+
 ## [3.2.1](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.2.0...v3.2.1) (2026-12-07)
 
 ### Bug Fixes
