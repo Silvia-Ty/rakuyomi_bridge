@@ -115,6 +115,9 @@ Triggered on push to `main`.
 - **`release` job** (needs `ci`): builds Rust for all **3 Android targets**
   (arm64-v8a, armeabi-v7a, x86_64) + Gradle release builds (AAB + APK),
   signs, renames headless artifacts, then runs `semantic-release` to publish.
+- Versions come from the commits of this repo. The built RakuYomi backend is
+  noted in `rakuyomi-backend.txt`; when it changed, the workflow commits that
+  file as a `fix:`, so a changed backend alone makes a release too.
 
 ### Directory layout on CI runner
 

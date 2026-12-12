@@ -134,6 +134,22 @@ jobs:
             @semantic-release/release-notes-generator \
             semantic-release-export-data
 
+      # The app ships the backend of the RakuYomi repo, but versions come only
+      # from commits of this repo. Note which backend was built, so that a
+      # changed backend makes a release of its own. After the builds: a failed
+      # one must not record anything.
+      - name: Record the RakuYomi backend
+        run: |
+          built="$(git -C rakuyomi rev-parse HEAD:backend HEAD:scripts/build-rust-android.sh | paste -sd ' ')"
+          if [ "$built" != "$(cat rakuyomi-backend.txt 2>/dev/null)" ]; then
+            echo "$built" > rakuyomi-backend.txt
+            git add rakuyomi-backend.txt
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "fix: update the RakuYomi backend to $(git -C rakuyomi rev-parse --short HEAD)"
+            git push origin HEAD:main
+          fi
+
       - name: Get next version
         id: semantic
         uses: cycjimmy/semantic-release-action@v4
