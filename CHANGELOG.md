@@ -1,3 +1,9 @@
+## [3.3.2](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.3.1...v3.3.2) (2026-12-12)
+
+### Bug Fixes
+
+* update the RakuYomi backend to fc08387 ([1a47447](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/1a47447aa4b5862f3b3e2b9e5380371be7c2c796))
+
 ## [3.3.1](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.3.0...v3.3.1) (2026-12-12)
 
 ### Bug Fixes
