@@ -1,3 +1,9 @@
+## [3.3.1](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.3.0...v3.3.1) (2026-12-12)
+
+### Bug Fixes
+
+* start the server by link without bringing the app to the front ([6e6ed2c](https://github.com/Silvia-Ty/rakuyomi_bridge/commit/6e6ed2c274ffa2940876e940d668906e911f07bd))
+
 # [3.3.0](https://github.com/Silvia-Ty/rakuyomi_bridge/compare/v3.2.1...v3.3.0) (2026-12-07)
 
 ### Features
