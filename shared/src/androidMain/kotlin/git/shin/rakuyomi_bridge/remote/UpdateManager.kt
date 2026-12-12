@@ -22,8 +22,7 @@ class UpdateManager(
   private val context: Context,
   private val client: OkHttpClient,
   private val json: Json,
-  private val currentVersionName: String,
-  private val headless: Boolean
+  private val currentVersionName: String
 ) {
   private val githubRepo = "Silvia-Ty/rakuyomi_bridge"
 
@@ -49,7 +48,7 @@ class UpdateManager(
 
         val isNewer = isVersionNewer(latestVersion)
 
-        val apkAsset = release.assets.find { it.name.endsWith(".apk") && (if (headless) it.name.startsWith("headless") else true) }
+        val apkAsset = release.assets.find { it.name.endsWith(".apk") }
 
         Result.success(
           UpdateInfo(

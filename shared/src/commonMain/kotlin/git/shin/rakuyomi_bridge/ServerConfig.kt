@@ -19,7 +19,6 @@ data class ServerConfig(
     val port: Int = DEFAULT_SERVER_PORT,
     val host: String = SERVER_HOST,
 ) {
-    val healthCheckUrl: String get() = "http://$host:$port/health-check"
 
     companion object {
         /**

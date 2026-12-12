@@ -162,21 +162,6 @@ jobs:
         env:
           BUILD_TOOLS_VERSION: "35.0.0"
 
-      - name: Build Headless Release APK
-        run: ./gradlew :androidHeadless:assembleRelease
-
-      - name: Sign Headless APK
-        uses: r0adkll/sign-android-release@v1
-        id: sign_headless_apk
-        with:
-          releaseDirectory: androidHeadless/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.KEYSTORE_CONTENT }}
-          alias: ${{ secrets.KEYSTORE_ALIAS }}
-          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEYSTORE_PASSWORD }}
-        env:
-          BUILD_TOOLS_VERSION: "35.0.0"
-
       - name: Release
         if: steps.version.outputs.next != ''
         env:
@@ -191,6 +176,5 @@ jobs:
           git push origin HEAD:main
           gh release create "$VERSION" \
             androidApp/build/outputs/apk/release/*-signed.apk \
-            androidHeadless/build/outputs/apk/release/*-signed.apk \
             --target "$(git rev-parse HEAD)" --title "$VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md"

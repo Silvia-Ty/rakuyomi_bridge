@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-    <!-- Allow cleartext (HTTP) traffic everywhere: the rakuyomi server
-         listens on 127.0.0.1, and sources may serve their pages over
-         plain http. -->
-    <base-config cleartextTrafficPermitted="true" />
-</network-security-config>

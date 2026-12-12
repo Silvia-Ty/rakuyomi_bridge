@@ -118,17 +118,10 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :androidApp:assembleDebug
 
-      - name: Run Headless Lint
-        run: ./gradlew :androidHeadless:lintDebug
-
-      - name: Build Headless Debug APK
-        run: ./gradlew :androidHeadless:assembleDebug
-
       - name: Upload debug APKs
         uses: actions/upload-artifact@v4
         with:
           name: rakuyomi-bridge-debug-apks
           path: |
             androidApp/build/outputs/apk/debug/*.apk
-            androidHeadless/build/outputs/apk/debug/*.apk
           if-no-files-found: error
